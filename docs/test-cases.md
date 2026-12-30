@@ -1,67 +1,56 @@
-# LETSGOHALF — FUNCTIONAL TEST CASES
+# Flow 1 — User Registration and Authentication
 
 **Tester:** John Popoola  
 **Project:** Cypress Automation Capstone  
-**Environment:** Live Web Application  
-**Version:** 1.0
+**Application:** LetsGoHalf  
+**Environment:** Live Web Application
 
-## Flow 1 — User Registration and Authentication
+| Test Case | Test Scenario | Test Data | Steps | Expected Result | Actual Result | Status |
+|---|---|---|---|---|---|---|
+| TC-AUTH-001 | Reject registration with an invalid email address | Email: `notavalidemail.com`; valid name and phone number | 1. Open the registration page. 2. Enter a valid full name. 3. Enter an invalid email address. 4. Enter a valid phone number. 5. Accept the terms and conditions. 6. Submit the form. | The application should reject the invalid email address and prevent registration. | The browser identified the email as invalid through its email input validation. The user remained on the registration page. | Passed |
+| TC-AUTH-002 | Reject registration with empty required fields | Full name: Empty; Email: Empty; Phone: Empty | 1. Open the registration page. 2. Leave all required fields empty. 3. Submit the form. | Required field validation should prevent submission. | The full name, email and phone fields were identified as missing required values. The user remained on the registration page. | Passed |
+| TC-AUTH-003 | Reject registration with an invalid phone number | Phone: `abc123`; valid name and email address | 1. Open the registration page. 2. Enter a valid full name. 3. Enter a valid email address. 4. Enter an invalid phone number. 5. Accept the terms and conditions. 6. Submit the form. | The application should reject the invalid phone number and prevent registration. | Cypress could not locate the phone input using the configured selector, so the expected phone validation assertion could not be completed. Manual testing also showed that the application accepted an incomplete phone number. | Failed |
+| TC-AUTH-004 | Display an error when terms and conditions are not accepted | Valid full name, email and phone number; terms checkbox unchecked | 1. Open the registration page. 2. Enter valid registration details. 3. Leave the terms and conditions checkbox unchecked. 4. Submit the form. | The application should prevent registration and display an appropriate validation message. | The application displayed: "You must agree to the Terms of Service and Privacy Policy to continue". The user remained on the registration page. | Passed |
+| TC-AUTH-005 | Register a new user with a valid OTP | Valid full name, email and phone number from environment variables; OTP retrieved from supplied email | 1. Open the registration page. 2. Enter valid registration details. 3. Accept the terms and conditions. 4. Submit the form. 5. Confirm that six OTP input fields are displayed. 6. Retrieve the OTP from the supplied email. 7. Manually enter or paste the OTP into the six input boxes. 8. Allow Cypress to resume and verify the redirect. | Registration should be completed successfully and the user should be redirected to the homepage in an authenticated state. | The OTP verification page was displayed with six input fields. However, the test did not complete the expected redirect to the homepage during the recorded execution. | Failed |
 
-### Registration Test Cases
 
-| Test ID | Test Scenario | Test Steps / Data | Expected Result | Priority |
-|---|---|---|---|---|
-| TC-AUTH-001 | Register with valid details | Enter valid name, email and phone number. Accept terms and submit. | Registration succeeds and OTP verification is displayed. | High |
-| TC-AUTH-002 | Register with invalid email | Enter `johnexample.com` and other valid details. Submit. | Invalid email is rejected and registration does not proceed. | High |
-| TC-AUTH-003 | Register with invalid phone number | Enter `abc123` as phone number and other valid details. | Invalid phone number is rejected. | High |
-| TC-AUTH-004 | Submit empty registration form | Leave all fields empty and attempt submission. | Required field validation prevents registration. | High |
-| TC-AUTH-005 | Register without full name | Leave name empty and populate other required fields. | Registration is prevented. | High |
-| TC-AUTH-006 | Register without email | Leave email empty and populate other required fields. | Registration is prevented. | High |
-| TC-AUTH-007 | Register without phone number | Leave phone number empty and populate other required fields. | Registration is prevented. | High |
-| TC-AUTH-008 | Register without accepting terms | Enter valid details but leave terms checkbox unchecked. | Registration is prevented. | High |
-| TC-AUTH-009 | Register with whitespace-only name | Enter spaces as full name and other valid details. | Whitespace-only name is rejected. | Medium |
-| TC-AUTH-010 | Register with an existing email | Enter an email belonging to an authorized existing test account. | Existing account is handled appropriately without creating a duplicate account. | Medium |
+## Flow 1 — OTP Verification Test Cases
 
-### OTP Verification Test Cases
+| Test Case | Test Scenario | Test Data | Steps | Expected Result | Actual Result | Status |
+|---|---|---|---|---|---|---|
+| TC-OTP-001 | Reject an incorrect OTP during registration | Valid registration details; incorrect OTP from `invalidOTP` fixture | 1. Open the registration page. 2. Enter valid registration details. 3. Accept the terms and submit. 4. Confirm that six OTP input fields appear. 5. Enter an incorrect OTP. | The application should reject the incorrect OTP, display an appropriate error message and keep the user on the OTP verification page. | The application rejected the OTP and displayed an error matching invalid, incorrect or expired. The OTP input fields remained visible. | Passed |
+| TC-OTP-002 | Reject an expired OTP during registration | Valid registration details; OTP value from `expiredOTP` fixture | 1. Open the registration page. 2. Enter valid registration details. 3. Accept the terms and submit. 4. Wait for 61 seconds. 5. Pause Cypress to allow manual OTP retrieval. 6. Enter the OTP value from the fixture. | The application should reject the expired OTP and display an appropriate error message. | The application displayed: "Invalid or expired code. Please try again or request a new one." The OTP input fields remained visible. | Passed |
+| TC-OTP-003 | Prevent verification with an incomplete OTP | Valid registration details; OTP: `123` | 1. Open the registration page. 2. Enter valid registration details. 3. Accept the terms and submit. 4. Confirm that six OTP input fields appear. 5. Enter only three digits. 6. Verify the values in all six input fields. | The application should not complete OTP verification with fewer than six digits. | Only the first three OTP fields contained values. The remaining fields were empty, and the user remained on the OTP verification page. | Passed |
+| TC-OTP-004 | Resend OTP successfully | Valid registration details; OTP resend API endpoint | 1. Open the registration page. 2. Enter valid registration details. 3. Accept the terms and submit. 4. Confirm that six OTP input fields appear. 5. Wait for the resend countdown to finish. 6. Click the resend OTP button. 7. Verify the API response. | The application should successfully request a new OTP and keep the user on the OTP verification page. | The resend OTP API request returned HTTP 200, and the OTP verification fields remained visible. | Passed |
 
-| Test ID | Test Scenario | Test Steps / Data | Expected Result | Priority |
-|---|---|---|---|---|
-| TC-AUTH-011 | Verify valid OTP | Enter a valid six-digit OTP. | Verification succeeds and user is redirected to homepage in an authenticated state. | Critical |
-| TC-AUTH-012 | Verify incorrect OTP | Enter an incorrect six-digit OTP. | Error message is displayed beneath the OTP inputs. | High |
-| TC-AUTH-013 | Verify expired OTP | Enter an expired six-digit OTP. | Expired OTP is rejected and an appropriate error message is displayed. | High |
-| TC-AUTH-014 | Enter incomplete OTP | Enter fewer than six digits. | Verification is not automatically triggered. | Medium |
-| TC-AUTH-015 | Enter non-numeric OTP | Attempt to enter alphabetic characters. | Invalid characters are rejected or verification is prevented. | Medium |
-| TC-AUTH-016 | Resend OTP | Allow the resend countdown to complete and select resend. | OTP request succeeds and the user can attempt verification again. | High |
-| TC-AUTH-017 | Verify automatic OTP submission | Enter the sixth OTP digit. | Verification request is automatically triggered. | High |
+## Flow 1 — Login and Logout Test Cases
 
-### Login and Logout Test Cases
+| Test Case | Test Scenario | Test Data | Steps | Expected Result | Actual Result | Status |
+|---|---|---|---|---|---|---|
+| TC-AUTH-006 | Prevent login using an unregistered email address | Email: `myunregistered@yahoo.com` | 1. Open the login page. 2. Enter an unregistered email address. 3. Submit the login form. 4. Verify the error message. 5. Confirm the user remains on the login page and OTP inputs are not displayed. | The application should reject the email, display an appropriate error message and prevent OTP verification. | The application displayed: "No account found with this email. Please check your email or sign up for a new account." The user remained on the login page, and OTP inputs were not displayed. | Passed |
+| TC-AUTH-007 | Log in using a valid email and OTP | Registered test account email from environment variables; OTP retrieved from supplied email | 1. Open the login page. 2. Enter the registered email address. 3. Submit the form. 4. Confirm that six OTP input fields appear. 5. Retrieve and manually enter the OTP. 6. Allow Cypress to resume. 7. Verify redirection to the homepage. | The application should authenticate the user and redirect to the homepage. | The successful login assertion was not reliably completed during the recorded test execution because Cypress lost connection to the Chrome tab. | Failed |
+| TC-AUTH-008 | Successfully log out an authenticated user | Registered test account email; valid OTP | 1. Open the login page. 2. Enter the registered email address. 3. Submit the form. 4. Retrieve and manually enter the OTP. 5. Confirm successful login. 6. Navigate to the profile page. 7. Log out. 8. Verify redirection to the login page. 9. Attempt to access the protected profile page again. | The user should be logged out, redirected to the login page and prevented from accessing the protected profile page. | The complete logout scenario was not reliably verified during the recorded test execution because of the Chrome connection interruption. | Failed |
+| TC-AUTH-009 | Maintain an authenticated session after page refresh | Registered test account email; valid OTP | 1. Open the login page. 2. Enter the registered email address. 3. Submit the form. 4. Retrieve and manually enter the OTP. 5. Confirm successful login. 6. Refresh the browser. 7. Open the protected profile page. 8. Verify that the logout button remains visible. | The authenticated session should remain active after refreshing the browser, provided the session is still valid. | The scenario was not reliably verified during the recorded test execution because of the Chrome connection interruption. | Failed |
 
-| Test ID | Test Scenario | Test Steps / Data | Expected Result | Priority |
-|---|---|---|---|---|
-| TC-AUTH-018 | Sign in with valid credentials | Enter authorized account details and complete OTP verification. | User is successfully authenticated. | Critical |
-| TC-AUTH-019 | Sign out | Authenticate and select the logout option. | Authenticated session is terminated. | High |
-| TC-AUTH-020 | Access protected page without authentication | Visit a protected route while unauthenticated. | Unauthorized access is prevented. | High |
-| TC-AUTH-021 | Maintain authenticated session after refresh | Authenticate and refresh the application. | User remains authenticated while the session is valid. | High |
-| TC-AUTH-022 | Access protected page after logout | Authenticate, log out and navigate to a protected route. | Access is prevented. | High |
+## Flow 2 — Listing Creation and Management Test Cases
 
-## Execution Notes
+| Test Case | Test Scenario | Test Data | Steps | Expected Result | Actual Result | Status |
+|---|---|---|---|---|---|---|
+| TC-LIST-001 | Create a room-share listing successfully | Valid description from fixture; Location: Ibadan; Budget: NGN 200,000; Category: Looking for Roommate | 1. Log in using an authorized test account. 2. Navigate to My Listings. 3. Select Create Listing. 4. Choose Looking for Roommate. 5. Enter a valid description. 6. Select Ibadan from the location suggestions. 7. Enter the budget. 8. Select a matching question and answer. 9. Publish the listing. 10. Verify the API response and publication confirmation. | The listing should be created successfully, the API should return HTTP 201, and a publication confirmation should appear. | Successful listing creation was observed during earlier application exploration, including an HTTP 201 response and publication confirmation. However, the recorded Cypress spec execution did not complete successfully. | Failed |
+| TC-LIST-002 | Prevent publishing a listing without a description | Empty description; Location: Ibadan; Valid budget; Matching question and answer | 1. Log in. 2. Open the listing creation form. 3. Select Looking for Roommate. 4. Leave the description empty. 5. Complete the other required fields. 6. Check the publication requirements. | The application should prevent publication and indicate that a description of at least 20 characters is required. | The test did not complete successfully during the recorded Cypress execution. | Failed |
+| TC-LIST-003 | Prevent publishing a listing with a description shorter than 20 characters | Description: `Nice room available`; Location: Ibadan; Valid budget | 1. Log in. 2. Open the listing creation form. 3. Select Looking for Roommate. 4. Enter a description shorter than 20 characters. 5. Complete the other required fields. 6. Check the publication requirements. | The application should prevent publication and display the minimum description requirement. | The test did not complete successfully during the recorded Cypress execution. | Failed |
+| TC-LIST-004 | Prevent publishing a listing with a zero budget | Budget: `0`; Valid description; Location: Ibadan | 1. Log in. 2. Open the listing creation form. 3. Select Looking for Roommate. 4. Enter a valid description. 5. Select Ibadan. 6. Enter a zero budget. 7. Complete the matching question. 8. Check the publication requirements. | The application should prevent publication and request a valid budget. | The test encountered an element-detachment issue while interacting with the publication requirements element. The expected validation result was not reliably verified. | Failed |
+| TC-LIST-005 | Display a newly created listing first under Latest Posts | Valid room-share listing from fixture; Location: Ibadan; Budget: NGN 200,000 | 1. Log in. 2. Create and publish a room-share listing. 3. Verify the creation API response. 4. Close the publication modal. 5. Return to the homepage. 6. Check the first listing under Latest Posts. | The newly created listing should appear first under Latest Posts. | The test did not complete successfully during the recorded Cypress execution, so the feed-order assertion was not reliably verified. | Failed |
+| TC-LIST-006 | Edit an existing room-share listing | Existing test-owned listing with a known description | 1. Log in. 2. Open My Listings. 3. Locate the existing listing. 4. Open its action menu. 5. Select Edit Post. 6. Verify that the edit form opens with the existing description populated. | The application should open the edit form and display the existing listing details for modification. | During manual investigation, selecting Edit Post did not open the edit form. The user remained on My Listings. The automation test also contains a Page Object method mismatch. | Failed |
+| TC-LIST-007 | Delete an existing room-share listing | Existing test-owned listing with a known description | 1. Log in. 2. Open My Listings. 3. Locate the existing listing. 4. Open its action menu. 5. Select Delete Post. 6. Verify that the listing disappears from My Listings. 7. Visit the homepage and verify that it is no longer displayed. | The listing should be deleted successfully and disappear from both My Listings and the homepage feed. | During manual investigation, the delete action displayed a loading spinner and refreshed the listing. No DELETE API request was observed, and the listing was not successfully removed. The automation test also contains a Page Object method mismatch. | Failed |
 
-- Each test case must be independently executable.
-- Negative scenarios must verify that the intended operation is prevented.
-- API assertions will be included where applicable.
-- OTP scenarios may use controlled response stubbing where appropriate.
-- Mocked authentication tests must be distinguished from genuine end-to-end authentication tests.
-- Exact validation messages will be confirmed during implementation.
-- Execution results will be recorded after automation.
+## Flow 3 — Discovery, Filtering and Sorting Test Cases
 
-## Flow 2 — Listing Creation and Management
+| Test Case | Test Scenario | Test Data | Steps | Expected Result | Actual Result | Status |
+|---|---|---|---|---|---|---|
+| TC-DISC-001 | Filter listings by Roommates category | Category: Roommates; Post type: `looking-for-roommate` | 1. Log in using an authorized test account. 2. Open the Explore page. 3. Select the Roommates category. 4. Verify that the category is active. 5. Inspect the GET listings API response. 6. Confirm that every returned listing belongs to the selected category. | The Roommates category should be selected, and all returned listings should have the `looking-for-roommate` post type. | The category filter worked successfully. The API returned HTTP 200, and all returned listings matched the selected category. | Passed |
+| TC-DISC-002 | Filter Roommates listings by location | Category: Roommates; Location: Lekki | 1. Log in. 2. Open the Explore page. 3. Select Roommates. 4. Open the location search modal. 5. Select Lekki. 6. Inspect the API request and response. 7. Verify the category and location of every returned listing. | The application should return Roommates listings matching the selected Lekki location. | The API returned HTTP 200. The request included the selected category and location, and the returned listings matched both filters. | Passed |
+| TC-DISC-003 | Filter listings by budget range | Minimum budget: NGN 200,000; Maximum budget: NGN 400,000 | 1. Log in. 2. Open the Explore page. 3. Ensure the verified-users-only filter is disabled. 4. Select the 200k–400k budget range. 5. Inspect the API request parameters. 6. Verify the budget of every returned listing. | The application should return only listings with budgets between NGN 200,000 and NGN 400,000. | The API request contained the correct budget parameters, but the response included listings outside the selected range. | Failed |
+| TC-DISC-004 | Sort listings by newest | Sort field: `createdAt`; Sort order: DESC | 1. Log in. 2. Open the Explore page. 3. Select the newest sorting option. 4. Inspect the API request. 5. Compare the creation dates of consecutive listings. | Listings should be arranged from newest to oldest based on their creation dates. | The API returned HTTP 200 with the expected sorting parameters. The returned listings were arranged in descending creation-date order. | Passed |
+| TC-DISC-005 | Sort listings by most liked | Sort field: `likesCount`; Sort order: DESC | 1. Log in. 2. Open the Explore page. 3. Select the most-liked sorting option. 4. Inspect the API request. 5. Compare the likes count of consecutive listings. | Listings should be arranged from the highest likes count to the lowest. | The API returned HTTP 200 with the expected sorting parameters. The returned listings were arranged in descending likes-count order. | Passed |
 
-To be expanded during Flow 2 implementation.
-
-## Flow 3 — Discovery, Matching and Interest
-
-To be expanded during Flow 3 implementation.
-
-## Stretch Goal — Premium Feature Gating
-
-To be expanded during stretch-goal implementation.

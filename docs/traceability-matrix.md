@@ -1,53 +1,47 @@
-# LETSGOHALF — REQUIREMENTS TRACEABILITY MATRIX
+# LetsGoHalf — Requirements Traceability Matrix
 
 **Prepared by:** John Popoola  
 **Version:** 1.0
+
+This matrix links the application's tested requirements to their corresponding test cases, automation specifications and recorded execution results.
 
 ## Flow 1 — User Registration and Authentication
 
 | Requirement ID | Requirement | Test Case IDs | Automation Spec | Status |
 |---|---|---|---|---|
-| REQ-AUTH-001 | Register using valid name, email and phone number | TC-AUTH-001 | authentication.cy.js | Planned |
-| REQ-AUTH-002 | Reject invalid email addresses | TC-AUTH-002 | authentication.cy.js | Planned |
-| REQ-AUTH-003 | Reject invalid phone numbers | TC-AUTH-003 | authentication.cy.js | Planned |
-| REQ-AUTH-004 | Validate required registration fields | TC-AUTH-004 to 007 | authentication.cy.js | Planned |
-| REQ-AUTH-005 | Require acceptance of terms and conditions | TC-AUTH-008 | authentication.cy.js | Planned |
-| REQ-AUTH-006 | Handle additional registration edge cases | TC-AUTH-009, 010 | authentication.cy.js | Planned |
-| REQ-AUTH-007 | Complete OTP verification successfully | TC-AUTH-011, 017 | authentication.cy.js | Planned |
-| REQ-AUTH-008 | Reject incorrect OTP | TC-AUTH-012 | authentication.cy.js | Planned |
-| REQ-AUTH-009 | Reject expired OTP | TC-AUTH-013 | authentication.cy.js | Planned |
-| REQ-AUTH-010 | Validate OTP input | TC-AUTH-014, 015 | authentication.cy.js | Planned |
-| REQ-AUTH-011 | Support OTP resend | TC-AUTH-016 | authentication.cy.js | Planned |
-| REQ-AUTH-012 | Allow existing users to sign in | TC-AUTH-018 | authentication.cy.js | Planned |
-| REQ-AUTH-013 | Allow authenticated users to sign out | TC-AUTH-019 | authentication.cy.js | Planned |
-| REQ-AUTH-014 | Prevent unauthorized access | TC-AUTH-020, 022 | authentication.cy.js | Planned |
-| REQ-AUTH-015 | Maintain valid authenticated sessions | TC-AUTH-021 | authentication.cy.js | Planned |
+| REQ-AUTH-001 | Reject invalid email addresses | TC-AUTH-001 | authentication.cy.js | Passed |
+| REQ-AUTH-002 | Validate required registration fields | TC-AUTH-002 | authentication.cy.js | Passed |
+| REQ-AUTH-003 | Reject invalid phone numbers | TC-AUTH-003 | authentication.cy.js | Failed |
+| REQ-AUTH-004 | Require acceptance of terms and conditions | TC-AUTH-004 | authentication.cy.js | Passed |
+| REQ-AUTH-005 | Complete registration with valid OTP | TC-AUTH-005 | authentication.cy.js | Failed |
+| REQ-AUTH-006 | Reject login attempts from unregistered users | TC-AUTH-006 | loginLogout.cy.js | Passed |
+| REQ-AUTH-007 | Allow existing users to sign in using OTP | TC-AUTH-007 | loginLogout.cy.js | Failed |
+| REQ-AUTH-008 | Allow authenticated users to sign out | TC-AUTH-008 | loginLogout.cy.js | Failed |
+| REQ-AUTH-009 | Prevent access to protected pages after logout | TC-AUTH-008 | loginLogout.cy.js | Failed |
+| REQ-AUTH-010 | Maintain authenticated sessions after page refresh | TC-AUTH-009 | loginLogout.cy.js | Failed |
+| REQ-OTP-001 | Reject incorrect OTP | TC-OTP-001 | OTPvalidations.cy.js | Passed |
+| REQ-OTP-002 | Reject expired OTP | TC-OTP-002 | OTPvalidations.cy.js | Passed |
+| REQ-OTP-003 | Validate incomplete OTP input | TC-OTP-003 | OTPvalidations.cy.js | Passed |
+| REQ-OTP-004 | Support OTP resend | TC-OTP-004 | OTPvalidations.cy.js | Passed |
 
 ## Flow 2 — Listing Creation and Management
 
-Pending detailed test design.
+| Requirement ID | Requirement | Test Case IDs | Automation Spec | Status |
+|---|---|---|---|---|
+| REQ-LIST-001 | Create a room-sharing listing | TC-LIST-001 | listings.cy.js | Failed |
+| REQ-LIST-002 | Prevent submission with an empty description | TC-LIST-002 | listings.cy.js | Failed |
+| REQ-LIST-003 | Validate minimum description length | TC-LIST-003 | listings.cy.js | Failed |
+| REQ-LIST-004 | Prevent submission with a zero budget | TC-LIST-004 | listings.cy.js | Failed |
+| REQ-LIST-005 | Display a newly created listing under Latest Posts | TC-LIST-005 | listings.cy.js | Failed |
+| REQ-LIST-006 | Edit an existing listing | TC-LIST-006 | listings.cy.js | Failed |
+| REQ-LIST-007 | Delete an existing listing | TC-LIST-007 | listings.cy.js | Failed |
 
-## Flow 3 — Discovery, Matching and Interest
+## Flow 3 — Discovery, Filtering and Sorting
 
-Pending detailed test design.
-
-## Stretch Goal — Premium Feature Gating
-
-Pending detailed test design.
-
-## Status Definitions
-
-- Planned: Test case designed but not automated.
-- Implemented: Automation script written but not yet validated.
-- Passed: Automated test executed successfully.
-- Failed: Automated test executed with an unsuccessful result.
-- Blocked: Execution prevented by an unresolved dependency.
-- Deferred: Implementation postponed with documented justification.
-
-## Coverage Metrics
-
-- Requirements coverage = Requirements with implemented automated tests / Total applicable requirements × 100.
-- Automation coverage = Automated test cases / Total planned test cases × 100.
-- Test pass rate = Passed tests / (Passed tests + Failed tests) × 100.
-
-Metrics will be calculated following implementation and execution. Blocked, skipped and deferred tests will be reported separately.
+| Requirement ID | Requirement | Test Case IDs | Automation Spec | Status |
+|---|---|---|---|---|
+| REQ-DISC-001 | Filter listings by Roommates category | TC-DISC-001 | discovery.cy.js | Passed |
+| REQ-DISC-002 | Filter Roommates listings by location | TC-DISC-002 | discovery.cy.js | Passed |
+| REQ-DISC-003 | Filter listings by budget range | TC-DISC-003 | discovery.cy.js | Failed |
+| REQ-DISC-004 | Sort listings by newest | TC-DISC-004 | discovery.cy.js | Passed |
+| REQ-DISC-005 | Sort

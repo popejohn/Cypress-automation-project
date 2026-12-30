@@ -1,4 +1,4 @@
-# Git repository name: Cypress-automation-project# Cypress Automation Project – LetsGoHalf
+# Cypress Automation Project – LetsGoHalf
 
 **Repository:** Cypress-automation-project  
 **Tester:** John Popoola  
@@ -77,11 +77,11 @@ npx cypress run --browser chrome --spec "cypress/e2e/OTPvalidations.cy.js"
 
 The project covers the following areas:
 
-1. **Authentication:** Registration field validation and OTP validation.
-2. **Listing Management:** Creating, editing, and deleting listings.
+1. **Authentication:** Registration field validation, login and OTP validation.
+2. **Listing Management:** Creating, editing and deleting listings.
 3. **Discovery:** Filtering listings by category, location and budget, and sorting listings.
 
-Some scenarios have known application defects or automation limitations, which are documented in the bug report.
+Some scenarios have known application defects or automation limitations, which are documented in the project documentation.
 
 ## Test Reports
 
@@ -112,16 +112,36 @@ cypress/
 docs/
 ├── README.md
 ├── test-plan.md
-└── bug-report.md
+├── test-cases.md
+├── bug-report.md
+├── traceability-matrix.md
+└── project-limitations.md
 ```
 
 ## Documentation
 
-- Test Plan: `docs/test-plan.md`
-- Bug Report: `docs/bug-report.md`
+- [Test Plan](test-plan.md)
+- [Test Cases](test-cases.md)
+- [Bug Reports](bug-report.md)
+- [Traceability Matrix](traceability-matrix.md)
+- [Project Limitations and Challenges](project-limitations.md)
 
-## Notes
+## Manual OTP Verification
 
+OTP verification is not fully automated in this project.
+
+During registration or login tests that require OTP verification:
+
+1. Cypress runs the test and pauses at the OTP verification screen.
+2. The tester opens the email address supplied for the test account.
+3. The tester retrieves the OTP sent by LetsGoHalf.
+4. The tester manually enters or pastes the OTP into the six OTP input boxes.
+5. Cypress resumes execution and verifies the resulting application behaviour.
+
+This manual intervention is intentional because email retrieval and OTP extraction have not been integrated into the automation framework.
+
+**Note:**
+
+- OTP validation scenarios such as incorrect, expired, incomplete and resend OTP are covered separately by automated tests.
 - Test credentials and data should be configured through environment variables and fixtures.
-- Tests should use test accounts and avoid real transactions or messages.
 - Known defects and limitations are documented separately.
