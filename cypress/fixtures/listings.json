@@ -1,0 +1,11 @@
+
+{
+  "validRoomShare": {
+    "content": "A spacious room in a clean and peaceful compound.",
+    "budget": 200000,
+    "currency": "NGN",
+    "postType": "looking-for-roommate",
+    "spotsAvailable": 1,
+    "visibility": "everyone"
+  }
+}

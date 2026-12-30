@@ -1,1 +1,19 @@
+# Dependencies
 node_modules/
+
+# Environment variables
+.env
+.env.*
+
+# Keep the example environment file
+!.env.example
+
+# Cypress generated files
+cypress/videos/
+cypress/screenshots/
+
+cypress/reports/raw/
+
+# Operating system files
+.DS_Store
+Thumbs.db

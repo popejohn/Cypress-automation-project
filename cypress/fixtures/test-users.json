@@ -1,0 +1,31 @@
+{
+    "validUser": {
+        "fullName": "Automation Test User"
+    },
+    "invalidEmail": {
+        "email": "notavalidemail.com"
+    },
+    "unregisteredEmail": {
+        "email": "myunregistered@yahoo.com"
+    },
+    "invalidPhone": {
+        "phone": "+23467445"
+    },
+    "whitespaceName": {
+        "fullName": "   "
+    },
+    "emptyUser": {
+        "fullName": "",
+        "email": "",
+        "phone": ""
+    },
+    "invalidOTP": {
+        "code": "000000"
+    },
+    "incompleteOTP": {
+        "code": "123"
+    },
+    "expiredOTP": {
+        "code": "739387"
+    }
+}

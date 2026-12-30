@@ -3,18 +3,26 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "cypress run",
+    "test": "npm run report:clean && cypress run --browser chrome",
     "cy:open": "cypress open",
-    "cy:run": "cypress run",
+    "cy:run": "npm run report:clean && cypress run --browser chrome",
     "cy:chrome": "cypress run --browser chrome",
-    "cy:headed": "cypress run --browser chrome --headed"
-  },
+    "cy:headed": "cypress run --browser chrome --headed",
+    "report:clean": "node -e \"const fs=require('fs'); fs.rmSync('cypress/reports/raw',{recursive:true,force:true}); fs.mkdirSync('cypress/reports/raw',{recursive:true}); fs.rmSync('cypress/reports/combined.json',{force:true}); fs.rmSync('cypress/reports/index.html',{force:true});\"",
+    "report:merge": "mochawesome-merge cypress/reports/raw/*.json > cypress/reports/combined.json",
+    "report:generate": "marge cypress/reports/combined.json --reportDir cypress/reports --reportFilename index",
+    "report": "npm run report:merge && npm run report:generate"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "description": "",
   "devDependencies": {
-    "cypress": "^16.6.0"
+    "cypress": "^16.6.0",
+    "dotenv": "^18.0.10",
+    "mochawesome": "^8.1.1",
+    "mochawesome-merge": "^5.1.1",
+    "mochawesome-report-generator": "^6.3.2"
   }
 }
